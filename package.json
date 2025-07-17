@@ -1,0 +1,37 @@
+{
+  "name": "xylo-token",
+  "version": "1.0.0",
+  "description": "ERC20 token deployment for BSC using Hardhat",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network bscTestnet",
+    "deploy:mainnet": "hardhat run scripts/deploy.js --network bsc",
+    "verify": "hardhat verify",
+    "verify:v2": "hardhat run scripts/verify-v2.js",
+    "clean": "hardhat clean",
+    "size": "hardhat size-contracts",
+    "gas": "REPORT_GAS=true hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0",
+    "dotenv": "^16.3.1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.1",
+    "axios": "^1.6.0",
+    "form-data": "^4.0.0"
+  },
+  "keywords": [
+    "ethereum",
+    "bsc",
+    "erc20",
+    "token",
+    "hardhat",
+    "solidity"
+  ],
+  "author": "",
+  "license": "MIT"
+}
