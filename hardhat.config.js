@@ -1,4 +1,5 @@
 require("@nomicfoundation/hardhat-toolbox");
+require("@openzeppelin/hardhat-upgrades");
 require("dotenv").config();
 
 // Etherscan V2 API를 위한 커스텀 verify 태스크
@@ -37,6 +38,11 @@ module.exports = {
         count: 10,
         accountsBalance: "10000000000000000000000",
       },
+      // BSC 포크 설정 (테스트 시에만 활성화)
+      // forking: {
+      //   url: "https://bsc-dataseed1.binance.org/",
+      //   blockNumber: 42000000, // 고정 블록 사용
+      // },
     },
 
     localhost: {
@@ -122,54 +128,16 @@ module.exports = {
   },
 
   etherscan: {
-    apiKey: {
-      // 모든 체인에 대해 단일 API 키 사용
-      // Ethereum
-      mainnet: process.env.SCAN_API_KEY,
-      sepolia: process.env.SCAN_API_KEY,
-      goerli: process.env.SCAN_API_KEY,
-
-      // BSC
-      bsc: process.env.SCAN_API_KEY,
-      bscTestnet: process.env.SCAN_API_KEY,
-
-      // Polygon
-      polygon: process.env.SCAN_API_KEY,
-      polygonMumbai: process.env.SCAN_API_KEY,
-
-      // Arbitrum
-      arbitrumOne: process.env.SCAN_API_KEY,
-      arbitrumGoerli: process.env.SCAN_API_KEY,
-
-      // Optimism
-      optimisticEthereum: process.env.SCAN_API_KEY,
-      optimisticGoerli: process.env.SCAN_API_KEY,
-
-      // Avalanche
-      avalanche: process.env.SCAN_API_KEY,
-      avalancheFujiTestnet: process.env.SCAN_API_KEY,
-
-      // Fantom
-      opera: process.env.SCAN_API_KEY,
-      ftmTestnet: process.env.SCAN_API_KEY,
-
-      // Base
-      base: process.env.SCAN_API_KEY,
-      baseGoerli: process.env.SCAN_API_KEY,
-
-      // Linea
-      linea: process.env.SCAN_API_KEY,
-      lineaTestnet: process.env.SCAN_API_KEY,
-
-      // Scroll
-      scroll: process.env.SCAN_API_KEY,
-      scrollSepolia: process.env.SCAN_API_KEY,
-
-      // Mantle
-      mantle: process.env.SCAN_API_KEY,
-      mantleTestnet: process.env.SCAN_API_KEY,
-    },
+    apiKey: process.env.SCAN_API_KEY || "",
     customChains: [
+      {
+        network: "bsc",
+        chainId: 56,
+        urls: {
+          apiURL: "https://api.etherscan.io/v2/api?chainid=56",
+          browserURL: "https://bscscan.com",
+        },
+      },
       {
         network: "linea",
         chainId: 59144,
